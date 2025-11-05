@@ -72,8 +72,9 @@ elseif(WIN32)
       OUTPUT_STRIP_TRAILING_WHITESPACE
       ERROR_QUIET
     )
-    string(REPLACE "\r" "" _cmd_out "${_cmd_out}")
+    # FIX: Check if _cmd_out exists before REPLACE to avoid CMake error
     if(_cmd_out)
+      string(REPLACE "\r" "" _cmd_out "${_cmd_out}")
       set(SHERPA_ONNX_OS "Windows ${_cmd_out}")
     else()
       set(SHERPA_ONNX_OS "Windows (version unknown)")
